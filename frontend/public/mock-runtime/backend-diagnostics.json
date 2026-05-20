@@ -1,0 +1,42 @@
+{
+  "updated_at": "2026-04-07T21:32:54.7423709+08:00",
+  "last_login": {
+    "time": "2026-04-07T21:19:00.7378396+08:00",
+    "operation": "login",
+    "url": "http://127.0.0.1:18080/api/v1/auth/login",
+    "request_bytes": 129,
+    "response_status_code": 200,
+    "response_bytes": 204,
+    "response_body_preview": "{   \"code\": 200,   \"message\": \"ok\",   \"data\": {     \"accessToken\": \"bk_b3474beaf01d26cb30135064e067b62f4ab6f234\",     \"expiresAt\": \"2026-04-08T21:19:00+08:00\",     \"memberId\": \"member_ea7914c1f26e\"   } }",
+    "success": true,
+    "member_id": "member_ea7914c1f26e",
+    "has_access_token": true,
+    "username": "EDeP4N8f01",
+    "device_code_length": 64
+  },
+  "last_anchor_upload": {
+    "time": "2026-04-07T21:19:00.7394862+08:00",
+    "operation": "anchor_upload",
+    "url": "http://127.0.0.1:18080/api/v1/anchors",
+    "request_bytes": 517,
+    "response_status_code": 200,
+    "response_bytes": 118,
+    "response_body_preview": "{   \"code\": 200,   \"message\": \"ok\",   \"data\": {     \"accepted\": true,     \"recordId\": \"anchor_b9fac03b427971d5\"   } }",
+    "success": true,
+    "member_id": "member_ea7914c1f26e",
+    "has_access_token": true
+  },
+  "last_customer_upload": {
+    "time": "2026-04-07T21:32:54.7423709+08:00",
+    "operation": "customer_upload",
+    "url": "http://127.0.0.1:18080/api/v1/members/batches",
+    "request_bytes": 1921,
+    "response_status_code": 200,
+    "response_bytes": 134,
+    "response_body_preview": "{   \"code\": 200,   \"message\": \"ok\",   \"data\": {     \"accepted\": true,     \"batchId\": \"members_69ccbd925a827e1e\",     \"count\": 1   } }",
+    "success": true,
+    "member_id": "member_ea7914c1f26e",
+    "data_count": 1,
+    "has_access_token": true
+  }
+}

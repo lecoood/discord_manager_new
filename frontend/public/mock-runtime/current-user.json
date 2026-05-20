@@ -1,0 +1,30 @@
+{
+  "accent_color": null,
+  "age_verification_status": 1,
+  "authenticator_types": [
+    2
+  ],
+  "avatar": "e936eb741062b94e6b98cb4cfaaf650c",
+  "avatar_decoration_data": null,
+  "banner": null,
+  "banner_color": null,
+  "bio": "",
+  "clan": null,
+  "collectibles": null,
+  "discriminator": "0",
+  "display_name_styles": null,
+  "email": "puvyhozdiw@rambler.ru",
+  "flags": 0,
+  "global_name": "Bella",
+  "id": "1471938418421403886",
+  "linked_users": [],
+  "locale": "zh-CN",
+  "mfa_enabled": true,
+  "nsfw_allowed": true,
+  "phone": "+15155295052",
+  "premium_type": 0,
+  "primary_guild": null,
+  "public_flags": 0,
+  "username": "eszl2l5bnv38by",
+  "verified": true
+}

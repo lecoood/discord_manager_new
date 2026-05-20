@@ -1,0 +1,17 @@
+{
+  "updated_at": "2026-04-07T21:33:12.4289935+08:00",
+  "started_at": "2026-04-07T21:18:58+08:00",
+  "running": true,
+  "guild_total": 3,
+  "guild_completed": 3,
+  "guild_skipped": 0,
+  "guild_failed": 0,
+  "channel_total": 15,
+  "channel_attempted": 15,
+  "channel_completed": 13,
+  "channel_failed": 2,
+  "recovery_count": 0,
+  "member_pages_confirmed": 172,
+  "maintenance_packets_seen": 519,
+  "tail_pages_confirmed": 13
+}

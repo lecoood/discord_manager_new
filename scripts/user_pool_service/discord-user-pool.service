@@ -1,0 +1,14 @@
+[Unit]
+Description=Discord User Pool Service
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/discord-user-pool
+ExecStart=/usr/bin/python3 /opt/discord-user-pool/discord_user_pool_server.py --host 0.0.0.0 --port 8080 --queue-file /opt/discord-user-pool/data/users.txt --history-file /opt/discord-user-pool/data/history.ndjson --log-level INFO
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

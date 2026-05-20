@@ -1,0 +1,44 @@
+# Build outputs
+/bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+*.coverprofile
+coverage.out
+
+# Runtime artifacts
+/data/
+/logs/
+/build/
+/.playwright-mcp/
+/.gocache/
+test-run.stdout.log
+test-run.stderr.log
+*.stdout.log
+*.stderr.log
+*.log
+
+# Local configuration
+/configs/*.json
+!/configs/*.example.json
+/configs/data/
+/configs/logs/
+.env
+.env.*
+
+# IDE and OS files
+/.idea/
+/.vscode/
+*.swp
+*.swo
+Thumbs.db
+.DS_Store
+
+# Local temp/cache
+/tmp/
+__pycache__/
+*.pyc

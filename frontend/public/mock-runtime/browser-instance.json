@@ -1,0 +1,15 @@
+{
+  "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "command_line": "\"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\" --remote-debugging-port=33001 --user-data-dir=\"D:\\project\\discord_manager\\data\\chrome\\33001\" --proxy-server=127.0.0.1:2024 --no-default-browser-check --no-first-run --window-position=1,1 https://discord.com/app",
+  "requested_debug_port": 33001,
+  "debug_port": 33001,
+  "profile_dir": "D:\\project\\discord_manager\\data\\chrome\\33001",
+  "requested_proxy_port": 2024,
+  "effective_proxy_port": 2024,
+  "proxy_server": "127.0.0.1:2024",
+  "upstream_proxy": "http://127.0.0.1:7897",
+  "pid": 51576,
+  "started_at": "2026-04-07T21:18:58.5291596+08:00",
+  "window_count": 1,
+  "reused": false
+}

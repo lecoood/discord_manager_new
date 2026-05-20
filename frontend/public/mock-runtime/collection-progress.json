@@ -1,0 +1,63 @@
+{
+  "updated_at": "2026-04-07T21:34:43.1603839+08:00",
+  "running": false,
+  "run_status": "completed",
+  "guild_total": 3,
+  "guild_index": 3,
+  "guild_completed": 3,
+  "channel_total": 15,
+  "channel_completed": 13,
+  "channel_failed": 2,
+  "current_guild_id": "1128257488375005215",
+  "current_guild_channel_total": 5,
+  "current_guild_channel_index": 5,
+  "current_child_channel_id": "1420358367700062238",
+  "current_child_channel_name": "suggestion",
+  "guild_phase": "completed",
+  "current_channel_last_message_id": "1491066869472559155",
+  "current_channel_attempt": 1,
+  "phase": "deep_window_expand",
+  "current_range_start": 300,
+  "current_range_end": 399,
+  "current_base_range_start": 200,
+  "current_base_range_end": 299,
+  "next_expected_range_start": 300,
+  "next_expected_range_end": 399,
+  "current_online_count": 160902,
+  "last_subscription": "{\"d\":{\"subscriptions\":{\"1128257488375005215\":{\"channels\":{\"1420358367700062238\":[[0,99],[200,299],[300,399]]}}}},\"op\":37}",
+  "last_subscription_ranges": [
+    {
+      "start": 0,
+      "end": 99
+    },
+    {
+      "start": 200,
+      "end": 299
+    },
+    {
+      "start": 300,
+      "end": 399
+    }
+  ],
+  "last_event_type": "GUILD_MEMBER_LIST_UPDATE",
+  "last_completed_guild": "1128257488375005215",
+  "last_completed_at": "2026-04-07T21:33:12+08:00",
+  "used_rules_channel_id": false,
+  "active_gateway_connection_id": 1699,
+  "last_round_trip_ms": 14611,
+  "recovery_state": "idle",
+  "last_effective_update_ranges": [
+    {
+      "start": 300,
+      "end": 399
+    }
+  ],
+  "maintenance_count": 26,
+  "tail_candidate": true,
+  "member_pages_confirmed": 3,
+  "last_disconnect_at": "2026-04-07T21:32:47+08:00",
+  "last_reconnect_at": "2026-04-07T21:32:18+08:00",
+  "last_success_at": "2026-04-07T21:33:12+08:00",
+  "effective_proxy_port": 2024,
+  "effective_debug_port": 33001
+}

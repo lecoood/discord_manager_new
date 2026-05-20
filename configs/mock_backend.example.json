@@ -1,0 +1,16 @@
+{
+  "listen": "127.0.0.1:18080",
+  "shutdown_timeout_sec": 10,
+  "auth": {
+    "username": "EDeP4N8f01",
+    "password": "EDeP4N8f01"
+  },
+  "token_ttl_sec": 86400,
+  "storage": {
+    "root": "data/mock_backend"
+  },
+  "logging": {
+    "directory": "logs/mock_backend",
+    "debug": true
+  }
+}

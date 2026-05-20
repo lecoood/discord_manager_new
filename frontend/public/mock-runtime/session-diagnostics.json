@@ -1,0 +1,21 @@
+{
+  "updated_at": "2026-04-07T21:32:54.7350903+08:00",
+  "ready": true,
+  "has_context": true,
+  "last_source": "proxy_http",
+  "last_http_event_at": "2026-04-07T21:32:54.7350903+08:00",
+  "last_http_url": "https://discord.com/api/v9/applications/public?application_ids=542075586886107149\u0026application_ids=1461154307171811401\u0026application_ids=700136079562375258\u0026application_ids=1437509662303059998\u0026application_ids=356877880938070016\u0026application_ids=1402418703554842694\u0026application_ids=1182713227491147776\u0026application_ids=1451409609632911453",
+  "last_http_method": "GET",
+  "last_cdp_update_at": "2026-04-07T21:32:50.5389112+08:00",
+  "last_cdp_url": "https://discord.com/channels/1128257488375005215/1420358367700062238",
+  "current_page_url": "https://discord.com/channels/1128257488375005215/1420358367700062238",
+  "current_pathname": "/channels/1128257488375005215/1420358367700062238",
+  "parsed_context_source": "proxy_http_referer",
+  "referer": "https://discord.com/channels/1128257488375005215/1420358367700062238",
+  "parsed_guild_id": "1128257488375005215",
+  "parsed_channel_id": "1420358367700062238",
+  "has_authorization": true,
+  "has_x_super_properties": true,
+  "cookies_count": 4,
+  "local_storage_count": 0
+}

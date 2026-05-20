@@ -1,0 +1,30 @@
+[
+  {
+    "device_id": "device-33001",
+    "display_name": "Device 33001",
+    "debug_port": 33001,
+    "profile_dir": "data/chrome/33001",
+    "runtime_root": "data/runtime/devices/device-33001",
+    "debug_api_listen": "127.0.0.1:19090",
+    "chrome_path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "created_at": "2026-04-09T09:50:00Z",
+    "last_opened_at": "2026-04-09T10:00:00Z",
+    "last_seen_alive_at": "2026-04-09T10:05:00Z",
+    "is_online": true,
+    "runtime_mode": "observation",
+    "chrome_pid": 12345,
+    "proxy_server": "127.0.0.1:2024",
+    "started_at": "2026-04-09T10:00:00Z",
+    "discord_user_id": "sample-user",
+    "username": "sample_user",
+    "global_name": "Sample Device User",
+    "locale": "zh-CN",
+    "session_ready": true,
+    "observation_mode": true,
+    "run_status": "observation",
+    "guild_count": 3,
+    "channel_count": 12,
+    "last_activity_at": "2026-04-09T10:05:00Z",
+    "is_primary": true
+  }
+]

@@ -1,0 +1,151 @@
+{
+  "updatedAt": "2026-04-09T14:12:00+08:00",
+  "rawCount": 3,
+  "dedupedCount": 2,
+  "duplicateCount": 1,
+  "duplicateRate": 0.3333,
+  "guildCoverageCount": 2,
+  "channelCoverageCount": 2,
+  "rawItems": [
+    {
+      "recordId": "user-1:000001",
+      "discordUserId": "user-1",
+      "username": "alice",
+      "globalName": "Alice",
+      "guildId": "guild-1",
+      "guildName": "Guild One",
+      "channelId": "channel-1",
+      "channelName": "general",
+      "recTime": "2026-04-09T14:10:00+08:00",
+      "joinedAt": "2026-04-01T10:00:00Z",
+      "userSign": "hello world",
+      "rawTags": ["role-a", "role-b"],
+      "rawClientStatusData": {
+        "desktop": "online"
+      },
+      "rawExtraPreview": "{\"member\":{\"nick\":\"alice\"}}"
+    },
+    {
+      "recordId": "user-1:000002",
+      "discordUserId": "user-1",
+      "username": "alice",
+      "globalName": "Alice Prime",
+      "guildId": "guild-1",
+      "guildName": "Guild One",
+      "channelId": "channel-2",
+      "channelName": "support",
+      "recTime": "2026-04-09T14:11:00+08:00",
+      "joinedAt": "2026-04-01T10:00:00Z",
+      "userSign": "hello world",
+      "rawTags": ["role-a", "role-c"],
+      "rawClientStatusData": {
+        "desktop": "idle"
+      },
+      "rawExtraPreview": "{\"member\":{\"nick\":\"alice-prime\"}}"
+    },
+    {
+      "recordId": "user-2:000003",
+      "discordUserId": "user-2",
+      "username": "bob",
+      "globalName": "Bob",
+      "guildId": "guild-2",
+      "guildName": "Guild Two",
+      "channelId": "channel-3",
+      "channelName": "lobby",
+      "recTime": "2026-04-09T14:12:00+08:00",
+      "joinedAt": "2026-04-02T10:00:00Z",
+      "userSign": "need help",
+      "rawTags": ["role-x"],
+      "rawClientStatusData": {
+        "mobile": "online"
+      },
+      "rawExtraPreview": "{\"member\":{\"nick\":\"bob\"}}"
+    }
+  ],
+  "dedupedItems": [
+    {
+      "recordId": "user-1:000002",
+      "discordUserId": "user-1",
+      "username": "alice",
+      "globalName": "Alice Prime",
+      "guildId": "guild-1",
+      "guildName": "Guild One",
+      "channelId": "channel-2",
+      "channelName": "support",
+      "recTime": "2026-04-09T14:11:00+08:00",
+      "joinedAt": "2026-04-01T10:00:00Z",
+      "userSign": "hello world",
+      "rawTags": ["role-a", "role-c"],
+      "rawClientStatusData": {
+        "desktop": "idle"
+      },
+      "rawExtraPreview": "{\"member\":{\"nick\":\"alice-prime\"}}"
+    },
+    {
+      "recordId": "user-2:000003",
+      "discordUserId": "user-2",
+      "username": "bob",
+      "globalName": "Bob",
+      "guildId": "guild-2",
+      "guildName": "Guild Two",
+      "channelId": "channel-3",
+      "channelName": "lobby",
+      "recTime": "2026-04-09T14:12:00+08:00",
+      "joinedAt": "2026-04-02T10:00:00Z",
+      "userSign": "need help",
+      "rawTags": ["role-x"],
+      "rawClientStatusData": {
+        "mobile": "online"
+      },
+      "rawExtraPreview": "{\"member\":{\"nick\":\"bob\"}}"
+    }
+  ],
+  "guildBuckets": [
+    {
+      "bucketType": "guild",
+      "bucketId": "guild-1",
+      "bucketName": "Guild One",
+      "guildId": "guild-1",
+      "guildName": "Guild One",
+      "rawCount": 2,
+      "dedupedCount": 1,
+      "latestAt": "2026-04-09T14:11:00+08:00"
+    },
+    {
+      "bucketType": "guild",
+      "bucketId": "guild-2",
+      "bucketName": "Guild Two",
+      "guildId": "guild-2",
+      "guildName": "Guild Two",
+      "rawCount": 1,
+      "dedupedCount": 1,
+      "latestAt": "2026-04-09T14:12:00+08:00"
+    }
+  ],
+  "channelBuckets": [
+    {
+      "bucketType": "channel",
+      "bucketId": "channel-2",
+      "bucketName": "support",
+      "guildId": "guild-1",
+      "guildName": "Guild One",
+      "channelId": "channel-2",
+      "channelName": "support",
+      "rawCount": 1,
+      "dedupedCount": 1,
+      "latestAt": "2026-04-09T14:11:00+08:00"
+    },
+    {
+      "bucketType": "channel",
+      "bucketId": "channel-3",
+      "bucketName": "lobby",
+      "guildId": "guild-2",
+      "guildName": "Guild Two",
+      "channelId": "channel-3",
+      "channelName": "lobby",
+      "rawCount": 1,
+      "dedupedCount": 1,
+      "latestAt": "2026-04-09T14:12:00+08:00"
+    }
+  ]
+}
