@@ -111,6 +111,15 @@ func TestApplyDefaultsSetsCertificateInstallDefaults(t *testing.T) {
 	if cfg.Runtime.MaxChannelRetriesValue() != 3 {
 		t.Fatalf("expected default max channel retries 3, got %d", cfg.Runtime.MaxChannelRetriesValue())
 	}
+	if !cfg.UserPool.EnabledValue() {
+		t.Fatal("expected user pool import to default enabled")
+	}
+	if cfg.UserPool.BaseURL != "http://119.45.194.30:8080" {
+		t.Fatalf("expected default user pool base URL http://119.45.194.30:8080, got %q", cfg.UserPool.BaseURL)
+	}
+	if cfg.UserPool.RequestTimeoutSec != 10 {
+		t.Fatalf("expected default user pool timeout 10, got %d", cfg.UserPool.RequestTimeoutSec)
+	}
 }
 
 func TestValidateRejectsInvalidCertificateInstallSettings(t *testing.T) {
@@ -216,5 +225,28 @@ func TestValidateRejectsInvalidPagingDelaySettings(t *testing.T) {
 	cfg.Runtime.MaxChannelRetries = intPtr(-1)
 	if err := cfg.Validate(); err == nil {
 		t.Fatal("expected max channel retries validation to fail")
+	}
+
+	cfg = &Config{}
+	cfg.ApplyDefaults()
+	cfg.UserPool.RequestTimeoutSec = 0
+	if err := cfg.Validate(); err == nil {
+		t.Fatal("expected user pool timeout validation to fail")
+	}
+
+	cfg = &Config{}
+	cfg.ApplyDefaults()
+	cfg.UserPool.Enabled = boolPtr(true)
+	cfg.UserPool.BaseURL = ""
+	if err := cfg.Validate(); err == nil {
+		t.Fatal("expected enabled user pool without base URL validation to fail")
+	}
+
+	cfg = &Config{}
+	cfg.ApplyDefaults()
+	cfg.UserPool.Enabled = boolPtr(false)
+	cfg.UserPool.BaseURL = ""
+	if err := cfg.Validate(); err != nil {
+		t.Fatalf("expected disabled user pool without base URL to pass validation, got %v", err)
 	}
 }

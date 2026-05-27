@@ -33,8 +33,9 @@ The collector currently implements the following end-to-end chain:
 8. Execute Discord REST preflight calls
 9. Decode Discord gateway `zlib-stream` traffic from WebSocket callbacks
 10. Extract member data into local DTOs
-11. Authenticate to a semantic backend and upload anchor or member data
-12. Persist runtime diagnostics for each major subsystem
+11. Import collected member usernames into the shared user-pool service
+12. Authenticate to a semantic backend and upload anchor or member data
+13. Persist runtime diagnostics for each major subsystem
 
 The runtime now also supports an explicit observation-only mode:
 
@@ -762,6 +763,19 @@ Member extraction still uses structural JSON walking instead of a brittle fixed
 schema, but it is now scoped only to valid `GUILD_MEMBER_LIST_UPDATE.ops[i].items`
 entries. The collector emits `model.CollectedMember` values and persists them to
 `data/runtime/gateway/members.ndjson`.
+
+After each collected member batch is persisted locally, the collector extracts
+non-empty `CollectedMember.Username` values, de-duplicates them within the
+batch, and imports them directly into the shared user-pool service with:
+
+- default base URL: `http://119.45.194.30:8080`
+- endpoint: `POST /users/import`
+- payload shape: `{"users":["username_a","username_b"]}`
+
+This user-pool import is configured through `user_pool` in the collector config
+and is separate from the semantic backend upload path. Import failures are
+logged as `user_pool` warnings and do not stop local persistence, collection, or
+semantic backend uploads.
 
 `GUILD_MEMBER_LIST_UPDATE` handling is now documented more precisely:
 

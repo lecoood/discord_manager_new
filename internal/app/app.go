@@ -21,6 +21,7 @@ import (
 	"discord_manager/internal/model"
 	"discord_manager/internal/proxy"
 	"discord_manager/internal/session"
+	"discord_manager/internal/userpool"
 )
 
 type App struct {
@@ -36,6 +37,7 @@ type App struct {
 	gateway         *gateway.Collector
 	collectorEngine *collector.Engine
 	backendClient   *backend.Client
+	userPoolClient  *userpool.Client
 
 	backendMu          sync.RWMutex
 	backendSession     *model.BackendSession
@@ -118,6 +120,7 @@ func New(configPath string) (*App, error) {
 		gateway:          gateway.NewCollector(cfg.Runtime.CallbackQueueSize, sessionMgr, logger),
 		collectorEngine:  collector.NewEngine(logger),
 		backendClient:    backend.NewClient(cfg.Backend, logger, cfg.BackendRequestTimeout()),
+		userPoolClient:   userpool.NewClient(cfg.UserPool, logger, cfg.UserPoolRequestTimeout()),
 		collectionEvents: make(chan model.GatewayEvent, cfg.Runtime.CallbackQueueSize),
 		targetCache:      make(map[string]targetCacheEntry),
 		runtimeEventSubs: make(map[int]func(RuntimeChange)),
@@ -714,6 +717,7 @@ func (a *App) consumeCollectedMembers(ctx context.Context) {
 
 			a.logger.Info("gateway", "member batch collected", "count", len(members))
 			a.persistGatewayDiagnostics()
+			a.importCollectedMembersToUserPool(ctx, members)
 
 			if !a.shouldUploadKind(model.UploadTaskKindMembers) {
 				a.logger.Debug("backend", "member batch upload suppressed by runtime mode", "count", len(members))
@@ -749,6 +753,22 @@ func (a *App) consumeCollectedMembers(ctx context.Context) {
 			a.collectorEngine.Transition(model.CollectorStateGatewayCollecting, "member upload completed", "count", len(members))
 		}
 	}
+}
+
+func (a *App) importCollectedMembersToUserPool(ctx context.Context, members []model.CollectedMember) {
+	if a.userPoolClient == nil || !a.userPoolClient.Enabled() || len(members) == 0 {
+		return
+	}
+
+	importCtx, cancel := context.WithTimeout(ctx, a.cfg.UserPoolRequestTimeout())
+	defer cancel()
+
+	result, err := a.userPoolClient.ImportMembers(importCtx, members)
+	if err != nil {
+		a.logger.Warn("user_pool", "failed to import collected usernames", "error", err.Error(), "count", len(members))
+		return
+	}
+	a.logger.Info("user_pool", "collected usernames import completed", "added", result.Added, "count", result.Count)
 }
 
 func (a *App) runtimePath(parts ...string) string {

@@ -4,6 +4,8 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
@@ -15,6 +17,7 @@ import (
 	"discord_manager/internal/logging"
 	"discord_manager/internal/model"
 	"discord_manager/internal/session"
+	"discord_manager/internal/userpool"
 )
 
 func TestExtractGuildChannelCandidatesSupportsObjectAndArray(t *testing.T) {
@@ -1487,6 +1490,46 @@ func TestQueueMemberUploadWritesPendingTask(t *testing.T) {
 	}
 	if task.Kind != model.UploadTaskKindMembers || len(task.Items) != 1 || task.MemberID != "member-1" {
 		t.Fatalf("unexpected queued task: %+v", task)
+	}
+}
+
+func TestImportCollectedMembersToUserPoolPostsUsernames(t *testing.T) {
+	var users []string
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/users/import" {
+			t.Fatalf("unexpected path: %s", r.URL.Path)
+		}
+		var payload struct {
+			Users []string `json:"users"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&payload); err != nil {
+			t.Fatalf("decode request: %v", err)
+		}
+		users = payload.Users
+		w.Header().Set("Content-Type", "application/json")
+		if err := json.NewEncoder(w).Encode(map[string]any{
+			"success": true,
+			"added":   len(payload.Users),
+			"count":   len(payload.Users),
+		}); err != nil {
+			t.Fatalf("encode response: %v", err)
+		}
+	}))
+	defer server.Close()
+
+	app := newResolveTargetTestApp(t, stubDiscordRESTClient{})
+	app.cfg.UserPool.BaseURL = server.URL
+	app.userPoolClient = userpool.NewClient(app.cfg.UserPool, app.logger, time.Second)
+
+	app.importCollectedMembersToUserPool(context.Background(), []model.CollectedMember{
+		{DiscordUserID: "1", Username: "alice"},
+		{DiscordUserID: "2", Username: "alice"},
+		{DiscordUserID: "3", Username: "bob"},
+		{DiscordUserID: "4", Username: ""},
+	})
+
+	if len(users) != 2 || users[0] != "alice" || users[1] != "bob" {
+		t.Fatalf("unexpected imported users: %#v", users)
 	}
 }
 

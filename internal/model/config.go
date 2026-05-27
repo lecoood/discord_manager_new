@@ -25,6 +25,7 @@ type Config struct {
 	Certificate CertificateConfig `json:"certificate"`
 	Discord     DiscordConfig     `json:"discord"`
 	Backend     BackendConfig     `json:"backend"`
+	UserPool    UserPoolConfig    `json:"user_pool"`
 	Runtime     RuntimeConfig     `json:"runtime"`
 	Logging     LoggingConfig     `json:"logging"`
 
@@ -98,6 +99,12 @@ type BackendConfig struct {
 	Username          string `json:"username"`
 	Password          string `json:"password"`
 	DeviceCode        string `json:"device_code"`
+	RequestTimeoutSec int    `json:"request_timeout_sec"`
+}
+
+type UserPoolConfig struct {
+	Enabled           *bool  `json:"enabled"`
+	BaseURL           string `json:"base_url"`
 	RequestTimeoutSec int    `json:"request_timeout_sec"`
 }
 
@@ -368,6 +375,12 @@ func (c *Config) ApplyDefaults() {
 	if c.Backend.RequestTimeoutSec == 0 {
 		c.Backend.RequestTimeoutSec = 30
 	}
+	if strings.TrimSpace(c.UserPool.BaseURL) == "" {
+		c.UserPool.BaseURL = "http://119.45.194.30:8080"
+	}
+	if c.UserPool.RequestTimeoutSec == 0 {
+		c.UserPool.RequestTimeoutSec = 10
+	}
 
 	if c.Logging.Directory == "" {
 		c.Logging.Directory = "logs"
@@ -491,6 +504,12 @@ func (c *Config) Validate() error {
 	if c.Backend.RequestTimeoutSec < 1 {
 		return errors.New("backend.request_timeout_sec must be >= 1")
 	}
+	if c.UserPool.EnabledValue() && strings.TrimSpace(c.UserPool.BaseURL) == "" {
+		return errors.New("user_pool.base_url is required when user_pool.enabled=true")
+	}
+	if c.UserPool.RequestTimeoutSec < 1 {
+		return errors.New("user_pool.request_timeout_sec must be >= 1")
+	}
 	return nil
 }
 
@@ -504,6 +523,10 @@ func (c *Config) CDPConnectTimeout() time.Duration {
 
 func (c *Config) BackendRequestTimeout() time.Duration {
 	return time.Duration(c.Backend.RequestTimeoutSec) * time.Second
+}
+
+func (c *Config) UserPoolRequestTimeout() time.Duration {
+	return time.Duration(c.UserPool.RequestTimeoutSec) * time.Second
 }
 
 func (c *Config) TargetResolutionTimeout() time.Duration {
@@ -671,6 +694,13 @@ func (r RuntimeConfig) MaxChannelRetriesValue() int {
 		return 3
 	}
 	return *r.MaxChannelRetries
+}
+
+func (u UserPoolConfig) EnabledValue() bool {
+	if u.Enabled == nil {
+		return true
+	}
+	return *u.Enabled
 }
 
 func isValidCertificateInstallMode(value string) bool {

@@ -48,6 +48,11 @@ tests, or live runtime artifacts is marked complete.
   `/api/v1/auth/login`,
   `/api/v1/anchors`, and
   `/api/v1/members/batches`.
+- [x] Collected member usernames are imported directly into the shared
+  user-pool service after each local member batch is persisted. The default
+  target is `http://119.45.194.30:8080/users/import`, and the collector sends
+  de-duplicated non-empty `CollectedMember.Username` values as
+  `{"users":[...]}`.
 - [x] A local mock backend exists under `cmd/mock_backend`, with file-backed
   storage under `data/mock_backend` and debug endpoints for sessions and latest
   uploads.
@@ -419,6 +424,11 @@ tests, or live runtime artifacts is marked complete.
   - `total_members_emitted = 255`
   - `guild_completed = 3 / 3`
   - successful `customer_upload` to `/api/v1/members/batches`
+- Current source now imports collected usernames into the shared user pool
+  separately from semantic backend uploads. This path posts to
+  `POST /users/import` on `http://119.45.194.30:8080` by default and logs
+  `user_pool` warnings without blocking collection if the pool is temporarily
+  unavailable.
 - Live debugging on 2026-04-07 isolated a frontend-activation dependency:
   - with Discord still parked on `/channels/@me`, one guild only produced a
     shallow first page and then stalled
